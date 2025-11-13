@@ -45,20 +45,28 @@ class Homepage extends StatelessWidget {
         ],
       ),
 
-      body: Text(
-
-        "Hello,This is Sparta!",
-
-        
-       style:TextStyle(
-        fontSize: 15,
-        color: const Color.fromARGB(255, 212, 225, 231),
-        //fontWeight: FontWeight.bold,
-        fontStyle: FontStyle.italic,
-        
-       )
+      body: Column(
+        children: [
+          Text(
+            "Hello,This is Sparta!",
+            style: TextStyle(
+              fontSize: 15,
+              color: const Color.fromARGB(255, 212, 225, 231),
+              //fontWeight: FontWeight.bold,
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+          Image.asset('assets/flutter logo.png', height: 50),
+          Image.asset(
+            'assets/flutter logo.jpg',
+            height: 400,
+            fit: BoxFit.fill,
+          ),
+          Image.network(
+            'https://images.unsplash.com/photo-1575936123452-b67c3203c357?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500',
+          ),
+        ],
       ),
     );
   }
 }
-  
