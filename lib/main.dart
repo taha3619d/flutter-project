@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-
-
 import 'home_page.dart';
 
 void main() {
@@ -13,10 +11,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-       debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: false,
+      title: 'My Flutter Project',
+      theme: ThemeData.dark().copyWith(
+        colorScheme: const ColorScheme.dark(
+          primary: Colors.teal,
+          secondary: Colors.tealAccent,
+        ),
+      ),
       home: const HomePage(),
-      
-      theme: ThemeData.dark(),
     );
   }
 }

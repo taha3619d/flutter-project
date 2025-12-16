@@ -8,28 +8,17 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  final _formKey = GlobalKey<FormState>();
-  final _nameCtrl = TextEditingController();
-  final _emailCtrl = TextEditingController();
-  String? _selectedRole;      // must be String? for the dropdown
-
-  final List<String> _roles = ['Student', 'Developer', 'Designer'];
-
-  @override
-  void dispose() {
-    _nameCtrl.dispose();
-    _emailCtrl.dispose();
-    super.dispose();
-  }
+  bool _darkMode = true;
+  bool _notifications = true;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          "ProfilePage",
+          "Profile",
           style: TextStyle(
-            color: Colors.white,             // app bar title color
+            color: Colors.white,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -37,129 +26,124 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
       body: Center(
         child: SizedBox(
-          height: 360,
+          height: 380,
           width: 320,
           child: Card(
-            color: const Color(0xFFE3F2FD),   // lighter blue
+            color: const Color(0xFFE3F2FD),
             elevation: 6,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const CircleAvatar(
-                      radius: 30,
-                      backgroundColor: Colors.teal,
-                      child: Icon(Icons.person, size: 32, color: Colors.white),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const CircleAvatar(
+                    radius: 32,
+                    backgroundColor: Colors.teal,
+                    child: Icon(Icons.person, size: 36, color: Colors.white),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    "Wise Learner",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.teal,
                     ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _nameCtrl,
-                      style: const TextStyle(
-                        color: Color.fromARGB(255, 226, 198, 37),            // name text color
-                        fontWeight: FontWeight.w600,
-                      ),
-                      decoration: const InputDecoration(
-                        labelText: 'Name',
-                        labelStyle: TextStyle(
-                          color: Colors.teal,                 // label color
-                        ),
-                        border: OutlineInputBorder(),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Colors.teal),
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Name is required';
-                        }
-                        return null;
-                      },
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    "Joined: 2024  ·  Level 5",
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.black54,
                     ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _emailCtrl,
-                      decoration: const InputDecoration(
-                        labelText: 'Email',
-                        labelStyle: TextStyle(color: Colors.teal),
-                        border: OutlineInputBorder(),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Colors.teal),
-                        ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: const [
+                      _StatItem(
+                        icon: Icons.local_fire_department,
+                        label: "Streak",
+                        value: "12 days",
+                        color: Colors.deepOrange,
                       ),
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Email is required';
-                        }
-                        if (!value.contains('@')) {
-                          return 'Enter a valid email';
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
-                      initialValue: _selectedRole,     // current selected role
-                      decoration: const InputDecoration(
-                        labelText: 'Role',
-                        labelStyle: TextStyle(color: Colors.teal),
-                        border: OutlineInputBorder(),
-                        focusedBorder: OutlineInputBorder(
-                          borderSide: BorderSide(color: Colors.teal),
-                        ),
+                      _StatItem(
+                        icon: Icons.stacked_line_chart,
+                        label: "XP",
+                        value: "1,540",
+                        color: Colors.indigo,
                       ),
-                      items: _roles
-                          .map(
-                            (role) => DropdownMenuItem<String>(
-                              value: role,
-                              child: Text(role),
-                            ),
-                          )
-                          .toList(),
-                      onChanged: (value) {
-                        setState(() {
-                          _selectedRole = value;
-                        });
-                      },
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please select a role';
-                        }
-                        return null;
-                      },
-                    ),
-                    const Spacer(),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.teal,
-                        ),
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Profile saved successfully'),
-                              ),
-                            );
-                          }
-                        },
-                        child: const Text('Save'),
+                      _StatItem(
+                        icon: Icons.check_circle,
+                        label: "Lessons",
+                        value: "32",
+                        color: Colors.green,
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  const Divider(),
+                  SwitchListTile(
+                    title: const Text("Dark mode"),
+                    secondary: const Icon(Icons.dark_mode),
+                    value: _darkMode,
+                    onChanged: (v) {
+                      setState(() => _darkMode = v);
+                    },
+                  ),
+                  SwitchListTile(
+                    title: const Text("Notifications"),
+                    secondary: const Icon(Icons.notifications_active),
+                    value: _notifications,
+                    onChanged: (v) {
+                      setState(() => _notifications = v);
+                    },
+                  ),
+                ],
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _StatItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  const _StatItem({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Icon(icon, color: color, size: 26),
+        const SizedBox(height: 4),
+        Text(
+          value,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 14,
+          ),
+        ),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 11, color: Colors.black54),
+        ),
+      ],
     );
   }
 }

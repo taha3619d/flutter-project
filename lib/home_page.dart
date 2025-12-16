@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'profile_page.dart';
+import 'login_page.dart';
+import 'converter_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -8,7 +10,6 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        // leading: Icon(Icons.home),
         backgroundColor: Colors.teal,
         foregroundColor: const Color.fromARGB(255, 145, 224, 216),
         title: const Text("My Flutter Project"),
@@ -44,9 +45,7 @@ class HomePage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) {
-                    return const ProfilePage();
-                  },
+                  builder: (context) => const ProfilePage(),
                 ),
               );
             },
@@ -55,16 +54,15 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
-
       body: SingleChildScrollView(
-        child: Center( // centered on the screen
+        child: Center(
           child: Container(
             height: 500,
             width: 350,
             margin: const EdgeInsets.all(20),
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: const Color(0xFFE3F2FD), // light blue to match profile
+              color: const Color(0xFFE3F2FD),
               borderRadius: const BorderRadius.all(Radius.circular(20)),
               boxShadow: const [
                 BoxShadow(
@@ -75,7 +73,6 @@ class HomePage extends StatelessWidget {
               ],
             ),
             child: Column(
-              // mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Text(
                   "Welcome to homepage",
@@ -85,58 +82,60 @@ class HomePage extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                const SizedBox(height: 8),
                 Image.asset('assets/flutter logo.png', height: 50),
-
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) {
-                                return const ProfilePage();
-                              },
-                            ),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.teal,
-                          foregroundColor: Colors.white,
-                        ),
-                        child: const Text("Elevated"),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const LoginPage(),
                       ),
-                      TextButton(
-                        onPressed: () {},
-                        style: TextButton.styleFrom(
-                          foregroundColor: Colors.teal,
-                        ),
-                        child: const Text("Texted"),
-                      ),
-                      OutlinedButton(
-                        onPressed: () {},
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: Colors.teal,
-                          side: const BorderSide(color: Colors.teal),
-                        ),
-                        child: const Text("Outlined"),
-                      ),
-                    ],
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.teal,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(45),
                   ),
+                  child: const Text("Login"),
                 ),
-                // SizedBox(height: 20),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ConverterPage(),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueGrey,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(45),
+                  ),
+                  child: const Text("Currency Converter"),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ProfilePage(),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.teal,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: const Text("Profile"),
+                ),
+                const SizedBox(height: 20),
                 Container(height: 100, width: 100, color: Colors.blueGrey),
-                // Image.asset(
-                //   'assets/images/images.jpeg',
-                //   height: 400,
-                //   fit: BoxFit.fill,
-                // ),
-                // Image.network(
-                //   'https://images.unsplash.com/photo-1575936123452-b67c3203c357?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500',
-                // ),
               ],
             ),
           ),
